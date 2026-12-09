@@ -16,10 +16,15 @@ Optional:
     - authentication_mode
     - property_columns
     - shared_access_policy_key
-    - shared_access_policy_key_key_vault_id (alternative to shared_access_policy_key - read from Key Vault instead)
-    - shared_access_policy_key_key_vault_secret_name (alternative to shared_access_policy_key - read from Key Vault instead)
+    - shared_access_policy_key_key_vault_id (with shared_access_policy_key_key_vault_secret_name, reads shared_access_policy_key from Key Vault instead)
+    - shared_access_policy_key_key_vault_secret_name (with shared_access_policy_key_key_vault_id, reads shared_access_policy_key from Key Vault instead)
     - shared_access_policy_name
     - system_property_columns
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -41,6 +46,12 @@ EOT
       format          = optional(string)
       type            = string
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
